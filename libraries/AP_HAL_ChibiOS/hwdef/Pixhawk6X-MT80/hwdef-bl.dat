@@ -1,0 +1,2 @@
+# MT-80 uses the stock Pixhawk6X bootloader unchanged (same APJ_BOARD_ID)
+include ../Pixhawk6X/hwdef-bl.dat

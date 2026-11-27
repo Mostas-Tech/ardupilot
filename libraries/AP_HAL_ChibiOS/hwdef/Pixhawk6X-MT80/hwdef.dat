@@ -1,0 +1,25 @@
+# hw definition file for processing by chibios_hwdef.py
+# MT-80: Holybro Pixhawk 6X FMU module on an Auvidea JNX120X carrier.
+# The carrier has no IOMCU; its S.Bus RC connector is routed to PC7 (USART6 RX
+# on the stock board) and carries non-inverted (idle high) S.Bus.
+# Same APJ_BOARD_ID as Pixhawk6X, so the stock bootloader accepts this firmware.
+
+include ../Pixhawk6X/hwdef.dat
+
+# embed the stock Pixhawk6X bootloader, there is no MT-80 specific one
+USE_BOOTLOADER_FROM_BOARD Pixhawk6X
+
+# keep the stock USB product string so /dev/serial/by-id names on the companion do not change
+USB_STRING_PRODUCT "Pixhawk6X"
+
+# no IOMCU: release USART6 and drop the IOMCU firmware images and defines
+undef IOMCU_UART
+undef USART6 PC6 PC7
+undef ROMFS
+undef HAL_WITH_IO_MCU_BIDIR_DSHOT
+
+# RC input by pulse capture on PC7 instead of PI5. The pulse decoders handle
+# both S.Bus polarities, the UART RCIN scan only handles inverted S.Bus.
+# TIM8 is the stock RC input timer, PC7 is its channel 2.
+undef PI5
+PC7 TIM8_CH2 TIM8 RCININT PULLUP LOW
